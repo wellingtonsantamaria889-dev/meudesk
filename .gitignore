@@ -1,0 +1,4 @@
+*.exe
+dados/
+levar-para-o-notebook/
+conexao.json

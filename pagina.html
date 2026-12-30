@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>MeuDesk</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icone.ico">
+<style>
+:root{--tinta:#18212c;--texto:#18212c;--suave:#5b6875;--fundo:#f3f5f6;--papel:#fff;--linha:#d9dfe3;--verde:#0f6b52;--verde2:#0b5541;--barra:#18212c;--barra2:#273341;--barralinha:#3a4858}
+*{box-sizing:border-box}html,body{height:100%;margin:0}[hidden]{display:none!important}
+body{font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--texto);background:var(--fundo)}
+button,select{font:inherit;cursor:pointer}button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:2px solid #2a9d7c;outline-offset:2px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px}.marca img{width:28px;height:28px}
+
+/* início */
+#inicio>header{background:var(--papel);border-bottom:1px solid var(--linha)}
+.faixa{max-width:880px;margin:0 auto;padding:16px 24px}
+#inicio h1{font-size:26px;font-weight:600;letter-spacing:-.01em;margin:28px 0 4px}
+#resumo{color:var(--suave);margin:0 0 20px}
+#maquinas{list-style:none;margin:0;padding:0;background:var(--papel);border:1px solid var(--linha);border-radius:10px}
+#maquinas li{display:flex;align-items:center;gap:16px;padding:16px 20px}
+#maquinas li+li{border-top:1px solid var(--linha)}
+.nome{font-weight:600;font-size:16px;overflow-wrap:anywhere}.info{color:var(--suave);font-size:14px}
+.cresce{flex:1;min-width:0}
+.principal{background:var(--verde);color:#fff;border:0;border-radius:7px;padding:9px 20px;font-weight:600}
+.principal:hover{background:var(--verde2)}
+#vazio{background:var(--papel);border:1px solid var(--linha);border-radius:10px;padding:24px 28px}
+#vazio h2{font-size:17px;margin:0 0 8px}#vazio ol{margin:0;padding-left:20px}#vazio li{margin:6px 0}
+#estepc{background:var(--papel);border:1px solid var(--linha);border-radius:10px;padding:20px 24px;margin-top:16px}
+#estepc h2{font-size:17px;margin:0 0 8px}#estepc p{margin:0 0 8px}
+#estepc code{background:var(--fundo);padding:3px 9px;border-radius:6px;font-size:15px;overflow-wrap:anywhere}
+#estepc .acao{border:1px solid var(--linha);background:var(--papel);border-radius:7px;padding:5px 13px;margin-left:6px}
+#estepc details{margin-top:12px;color:var(--suave)}#estepc summary{cursor:pointer;font-weight:600}#estepc ol{margin:8px 0 0;padding-left:20px}#estepc li{margin:6px 0}
+.ponto{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle}
+#fora{background:#fdf0d8;border:1px solid #ecd19b;border-radius:10px;padding:14px 18px;margin-bottom:16px}
+
+/* sessão */
+#sessao{height:100%;display:flex;flex-direction:column;background:#0d1218;color:#e9eef2}
+#barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;background:var(--barra)}
+#barra button,#barra select{background:var(--barra2);color:inherit;border:1px solid var(--barralinha);border-radius:7px;padding:5px 12px;min-height:34px}
+#barra button:hover:enabled,#barra select:hover:enabled{background:#334253}
+#barra #sair{background:#a63a2b;border-color:#a63a2b;color:#fff}#barra #sair:hover{background:#8d2f22}
+.quem{margin:0 auto 0 6px;min-width:0;line-height:1.25}.quem b{display:block;overflow-wrap:anywhere}
+#medida{color:#a8b5c1;font-size:13px;font-variant-numeric:tabular-nums}
+.menu{position:relative}.menu>div{position:absolute;right:0;top:calc(100% + 6px);z-index:5;background:var(--barra2);border:1px solid var(--barralinha);border-radius:9px;padding:6px;min-width:270px;white-space:nowrap;box-shadow:0 10px 30px #0008}
+#barra .menu>div button{display:flex;justify-content:space-between;gap:20px;width:100%;border:0;background:none;text-align:left}
+#barra .menu>div button:hover{background:#3a4858}.menu small{color:#a8b5c1}
+#aviso{display:flex;gap:12px;align-items:center;padding:8px 16px;background:#5a4312;color:#ffeccb}
+#area{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}
+canvas{max-width:100%;max-height:100%;display:block;touch-action:none}
+#capa{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:#0d1218d9;text-align:center;padding:24px}
+#capa p{margin:0;font-size:18px}
+#soltar{position:absolute;inset:14px;border:2px dashed #58c4a2;border-radius:14px;background:#0f6b52cc;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;pointer-events:none}
+#envio{position:absolute;right:16px;bottom:16px;width:min(340px,calc(100% - 32px));background:var(--papel);color:var(--texto);border-radius:10px;padding:14px 16px;box-shadow:0 10px 30px #0008}
+#envio b{display:block;overflow-wrap:anywhere}#envio p{margin:2px 0 8px;color:var(--suave);font-size:14px;overflow-wrap:anywhere}
+#envio progress{width:100%;height:8px;accent-color:var(--verde);display:block}
+#envio button{margin-top:10px;background:none;border:1px solid var(--linha);border-radius:7px;padding:4px 12px;color:inherit}
+#teclado{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;resize:none}
+@media(max-width:560px){#maquinas li{flex-wrap:wrap}.principal{width:100%}}
+</style></head><body>
+
+<div id="inicio">
+<header><div class="faixa marca"><img src="/icone.ico" alt="">MeuDesk</div></header>
+<main class="faixa">
+<h1>Computadores</h1><p id="resumo" role="status">Procurando...</p>
+<div id="fora" role="alert" hidden>O MeuDesk foi fechado neste PC. Abra o programa de novo para continuar.</div>
+<ul id="maquinas" hidden></ul>
+<div id="vazio" hidden><h2>Conecte o primeiro computador</h2><ol>
+<li>No outro computador, entre na mesma rede deste PC.</li>
+<li>Copie para ele a pasta <b>levar-para-o-notebook</b>, que fica junto do MeuDesk.</li>
+<li>Abra o <b>MeuDesk</b> de dentro dessa pasta. Ele aparece aqui sozinho.</li></ol></div>
+<section id="estepc" hidden>
+<h2>Acessar pela internet</h2>
+<p id="ts-estado"><span class="ponto" style="background:#a89c90"></span>Verificando...</p>
+<div id="ts-end" hidden>Endereço deste PC pela internet: <code id="ts-ip"></code><button class="acao" id="ts-copiar">Copiar</button></div>
+<details><summary>Como ligar o acesso pela internet (uma vez só)</summary><ol>
+<li>Instale o <b>Tailscale</b> nos dois computadores (tailscale.com/download) e entre com a <b>mesma conta</b> nos dois.</li>
+<li>Deixe o Tailscale ligado. Aqui no PC, feche e abra o MeuDesk de novo para ele pegar o endereço de internet.</li>
+<li>Copie de novo a pasta <b>levar-para-o-notebook</b> para o notebook e abra o MeuDesk de lá. Ele acha o PC de qualquer lugar.</li>
+</ol></details></section>
+</main></div>
+
+<div id="sessao" hidden>
+<div id="barra">
+<button id="sair">Encerrar</button>
+<div class="quem"><b id="quem"></b><span id="medida"></span></div>
+<select id="tela-n" aria-label="Monitor" hidden></select>
+<select id="qual" aria-label="Qualidade da imagem"><option value="50">Imagem rápida</option><option value="75" selected>Imagem equilibrada</option><option value="92">Imagem nítida</option></select>
+<div class="menu"><button id="atalhos" aria-expanded="false" aria-controls="lista-atalhos">Atalhos</button><div id="lista-atalhos" hidden>
+<button data-k="91">Menu Iniciar<small>Win</small></button>
+<button data-k="9" data-m="18">Trocar de janela<small>Alt+Tab</small></button>
+<button data-k="68" data-m="91">Área de trabalho<small>Win+D</small></button>
+<button data-k="69" data-m="91">Explorador de arquivos<small>Win+E</small></button>
+<button data-k="73" data-m="91">Configurações<small>Win+I</small></button>
+<button data-k="82" data-m="91">Executar<small>Win+R</small></button>
+<button data-k="27" data-m="17,16">Gerenciador de Tarefas<small>Ctrl+Shift+Esc</small></button>
+</div></div>
+<button id="colar" title="Digita no outro computador o texto que você copiou neste PC">Digitar texto copiado</button>
+<button id="enviar">Enviar arquivo</button><input id="arq" type="file" hidden>
+<button id="cheia">Tela cheia</button>
+</div>
+<div id="aviso" role="alert" hidden></div>
+<div id="area"><canvas id="tela" aria-label="Tela do outro computador"></canvas>
+<textarea id="teclado" aria-label="Teclado do outro computador" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+<div id="soltar" hidden>Solte para enviar ao computador</div>
+<div id="envio" role="status" hidden><b></b><p></p><progress max="1" value="0"></progress><button>Cancelar</button></div>
+<div id="capa" role="status"><p></p><button class="principal" hidden>Assumir o controle aqui</button></div></div>
+</div>
+
+<script>
+const $=i=>document.getElementById(i),tela=$('tela'),ctx=tela.getContext('2d',{alpha:false}),tec=$('teclado'),H={'X-MeuDesk':'1'};
+let maquinas=[],alvo=null,id=null,corte=null,fila=[],enviando=false,quadros=0,fps=0,xhr=null,sumir=0;
+const dorme=t=>new Promise(r=>setTimeout(r,t));
+const aviso=t=>{$('aviso').textContent=t;$('aviso').hidden=!t};
+const capa=(t,b)=>{$('capa').hidden=!t;$('capa').firstElementChild.textContent=t||'';$('capa').lastElementChild.hidden=!b};
+const ms=l=>l<0?'':(l<1?'<1':l)+' ms';
+
+/* lista de computadores */
+async function atualizar(){let fora=false;
+ try{const r=await fetch('/api/lista',{headers:H});maquinas=await r.json()}catch{fora=true;maquinas=[]}
+ $('fora').hidden=!fora;$('vazio').hidden=fora||maquinas.length>0;$('maquinas').hidden=!maquinas.length;
+ $('resumo').textContent=fora?'Sem conexão com o programa':maquinas.length?(maquinas.length===1?'1 computador pronto para acessar':maquinas.length+' computadores prontos para acessar'):'Nenhum computador conectado agora';
+ const ul=$('maquinas'),ids=maquinas.map(m=>m.id).join();
+ if(ul.dataset.ids!==ids){ul.dataset.ids=ids;ul.replaceChildren(...maquinas.map(m=>{
+  const li=document.createElement('li'),d=document.createElement('div'),n=document.createElement('div'),i=document.createElement('div'),b=document.createElement('button');
+  d.className='cresce';n.className='nome';i.className='info';b.className='principal';n.textContent=m.nome;b.textContent='Acessar';b.setAttribute('aria-label','Acessar '+m.nome);
+  b.onclick=()=>acessar(m);d.append(n,i);li.append(d,b);return li}))}
+ maquinas.forEach((m,k)=>ul.children[k].querySelector('.info').textContent=[m.so,m.ip,m.lat<0?'':'resposta em '+ms(m.lat)].filter(Boolean).join('  ·  '));
+ medir()}
+function medir(){if(id===null){$('medida').textContent='';return}const m=maquinas.find(m=>m.id===id);
+ $('medida').textContent=[m?m.ip:'',m?ms(m.lat):'',fps+' quadros/s'].filter(Boolean).join('  ·  ')}
+setInterval(()=>{fps=quadros;quadros=0;medir()},1000);
+
+/* envio de comandos, na ordem e sem acumular movimentos do mouse */
+function mandar(e){if(id===null)return;const u=fila[fila.length-1];
+ if(e.t==='mover'&&u&&u.t==='mover')fila[fila.length-1]=e;else fila.push(e);escoar()}
+async function escoar(){if(enviando)return;enviando=true;
+ while(fila.length&&id!==null){const l=fila;fila=[];
+  try{await fetch('/api/entrada?id='+id,{method:'POST',headers:H,body:JSON.stringify(l)})}catch{}}
+ enviando=false}
+const config=()=>mandar({t:'config',q:+$('qual').value,tela:+$('tela-n').value||0});
+
+async function quadro(b){const d=new DataView(b.buffer,b.byteOffset,b.byteLength),w=d.getUint16(0),h=d.getUint16(2),n=d.getUint16(4);
+ let p=6;const ps=[];for(let i=0;i<n;i++){const x=d.getUint16(p),y=d.getUint16(p+2),t=d.getUint32(p+4);p+=8;
+  ps.push(createImageBitmap(new Blob([b.subarray(p,p+t)],{type:'image/jpeg'})).then(m=>[m,x,y]));p+=t}
+ const im=await Promise.all(ps);if(tela.width!==w||tela.height!==h){tela.width=w;tela.height=h}
+ for(const[m,x,y]of im){ctx.drawImage(m,x,y);m.close()}quadros++}
+function telas(l){const s=$('tela-n'),v=s.value;s.replaceChildren(...l.map((m,i)=>new Option('Monitor '+(i+1)+' ('+m.w+'×'+m.h+')',i)));
+ s.value=+v<l.length?v:0;s.hidden=l.length<2;config()}
+
+/* uma ligação, até cair; devolve o motivo */
+async function ligar(m){id=m.id;fila=[];const eu=corte=new AbortController();let motivo='caiu';
+ try{const r=await fetch('/api/ver?id='+id,{headers:H,signal:eu.signal});if(!r.ok)throw 0;
+  const l=r.body.getReader();let ped=[],tot=0;
+  const pegar=async n=>{while(tot<n){const{done,value}=await l.read();if(done)throw 0;ped.push(value);tot+=value.length}
+   const j=new Uint8Array(tot);let o=0;for(const x of ped){j.set(x,o);o+=x.length}ped=[j.subarray(n)];tot-=n;return j.subarray(0,n)};
+  for(;;){const c=await pegar(4),n=new DataView(c.buffer,c.byteOffset).getUint32(0),b=await pegar(n);
+   if(b[0]===70){await quadro(b.subarray(1));capa('');mandar({t:'ok'})}
+   else if(b[0]===77)aviso(new TextDecoder().decode(b.subarray(1)));
+   else if(b[0]===84)telas(JSON.parse(new TextDecoder().decode(b.subarray(1))));
+   else if(b[0]===88){motivo='tomado';break}}}catch{}
+ if(eu.signal.aborted)motivo='saiu';id=null;fila=[];return motivo}
+
+async function acessar(m){alvo=m.nome;$('inicio').hidden=true;$('sessao').hidden=false;$('quem').textContent=m.nome;document.title=m.nome+' - MeuDesk';
+ $('tela-n').value='';aviso('');capa('Abrindo a tela...');tec.focus();const eu=acessar.vez=(acessar.vez||0)+1;
+ while(alvo!==null&&eu===acessar.vez){const r=await ligar(m);
+  if(alvo===null||eu!==acessar.vez)return;
+  if(r==='tomado'){capa('Este computador foi aberto em outra janela do painel.',true);return}
+  aviso('');capa('A conexão caiu. Tentando de novo...');
+  let n;do{await dorme(1000);await atualizar();n=maquinas.find(x=>x.nome===alvo)}while(!n&&alvo!==null&&eu===acessar.vez);
+  if(n)m=n}}
+function sair(){alvo=null;corte&&corte.abort();if(xhr)xhr.abort();if(document.fullscreenElement)document.exitFullscreen();
+ $('sessao').hidden=true;$('inicio').hidden=false;document.title='MeuDesk';tela.width=tela.height=1;atualizar()}
+$('sair').onclick=sair;
+$('capa').lastElementChild.onclick=()=>{const m=maquinas.find(x=>x.nome===alvo);if(m)acessar(m);else sair()};
+$('qual').onchange=()=>{config();tec.focus()};$('tela-n').onchange=()=>{config();tec.focus()};
+
+/* mouse */
+const mods=e=>{const m=[];if(e.ctrlKey)m.push(17);if(e.altKey)m.push(18);if(e.shiftKey)m.push(16);if(e.metaKey)m.push(91);return m};
+const pos=e=>{const r=tela.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}};
+tela.onpointermove=e=>mandar({t:'mover',...pos(e)});
+tela.onpointerdown=e=>tela.setPointerCapture(e.pointerId);
+tela.onmousedown=e=>{e.preventDefault();menu(false);tec.focus();mandar({t:'baixar',b:e.button,mods:mods(e),...pos(e)})};
+addEventListener('mouseup',e=>{if(id!==null)mandar({t:'soltar',b:e.button,...pos(e)})});
+tela.oncontextmenu=e=>e.preventDefault();
+tela.addEventListener('wheel',e=>{e.preventDefault();const k=(e.deltaMode===1?40:e.deltaMode===2?400:1)*1.2;
+ if(e.deltaY)mandar({t:'roda',d:Math.round(-e.deltaY*k),...pos(e)});if(e.deltaX)mandar({t:'roda',h:true,d:Math.round(e.deltaX*k),...pos(e)})},{passive:false});
+
+/* teclado: letras vão como texto (acentos certos); o resto vai como tecla */
+let winSo=false;
+tec.onkeydown=e=>{if(id===null||e.isComposing||e.key==='Dead'||e.key==='Process')return;
+ if(e.keyCode===91||e.keyCode===92){winSo=true;e.preventDefault();return}winSo=false;
+ if([16,17,18,20,144].includes(e.keyCode)){if(e.keyCode===18)e.preventDefault();return}
+ if(e.key.length===1&&(e.getModifierState('AltGraph')||!(e.ctrlKey||e.altKey||e.metaKey)))return;
+ e.preventDefault();mandar({t:'tecla',vk:e.keyCode,mods:mods(e)})};
+tec.onkeyup=e=>{if((e.keyCode===91||e.keyCode===92)&&winSo&&document.fullscreenElement){winSo=false;mandar({t:'tecla',vk:91})}};
+const texto=()=>{if(tec.value){mandar({t:'texto',s:tec.value});tec.value=''}};
+tec.oninput=e=>{if(!e.isComposing)texto()};tec.addEventListener('compositionend',()=>setTimeout(texto));
+function menu(a){$('lista-atalhos').hidden=!a;$('atalhos').setAttribute('aria-expanded',a)}
+$('atalhos').onclick=()=>menu($('lista-atalhos').hidden);
+document.querySelector('.menu').onkeydown=e=>{if(e.key==='Escape'){menu(false);$('atalhos').focus()}};
+addEventListener('mousedown',e=>{if(!e.target.closest('.menu'))menu(false)});
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{mandar({t:'tecla',vk:+b.dataset.k,mods:(b.dataset.m||'').split(',').filter(Boolean).map(Number)});menu(false);tec.focus()});
+$('colar').onclick=async()=>{try{const s=await navigator.clipboard.readText();if(s)mandar({t:'texto',s})}catch{aviso('O navegador não deixou ler o texto copiado. Permita a área de transferência para esta página.')}tec.focus()};
+$('cheia').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen();if(navigator.keyboard&&navigator.keyboard.lock)await navigator.keyboard.lock()}}catch{}tec.focus()};
+document.onfullscreenchange=()=>$('cheia').textContent=document.fullscreenElement?'Sair da tela cheia':'Tela cheia';
+
+/* arquivos */
+const tam=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(0)+' KB':n<1073741824?(n/1048576).toFixed(1).replace('.',',')+' MB':(n/1073741824).toFixed(2).replace('.',',')+' GB';
+function enviarArq(f){if(!f||id===null)return;if(xhr){aviso('Espere o envio atual terminar.');return}
+ const c=$('envio'),[t,p,g,b]=c.children;clearTimeout(sumir);c.hidden=false;t.textContent=f.name;g.hidden=false;g.value=0;p.textContent='Enviando '+tam(f.size);b.textContent='Cancelar';
+ const x=xhr=new XMLHttpRequest();x.open('POST','/api/arquivo?id='+id+'&nome='+encodeURIComponent(f.name));x.setRequestHeader('X-MeuDesk','1');
+ x.upload.onprogress=e=>{g.value=e.total?e.loaded/e.total:1;p.textContent=tam(e.loaded)+' de '+tam(f.size)};
+ const fim=(m,ok)=>{xhr=null;g.hidden=true;p.textContent=m;b.textContent='Fechar';if(ok)sumir=setTimeout(()=>c.hidden=true,8000)};
+ x.onload=()=>{if(x.status===200)fim('Salvo em '+JSON.parse(x.responseText).salvo,true);else fim('Não foi enviado: '+x.responseText.trim())};
+ x.onerror=()=>fim('Não foi enviado: a conexão caiu.');x.onabort=()=>fim('Envio cancelado.',true);
+ b.onclick=()=>{if(xhr===x)x.abort();else c.hidden=true;tec.focus()};x.send(f)}
+$('enviar').onclick=()=>$('arq').click();$('arq').onchange=e=>{enviarArq(e.target.files[0]);e.target.value='';tec.focus()};
+const area=$('area');addEventListener('dragover',e=>{e.preventDefault();if(id!==null)$('soltar').hidden=false});
+area.ondragleave=e=>{if(!area.contains(e.relatedTarget))$('soltar').hidden=true};
+addEventListener('drop',e=>{e.preventDefault();$('soltar').hidden=true;const l=e.dataTransfer.files;if(l.length>1)aviso('Envie um arquivo por vez. O primeiro foi enviado.');enviarArq(l[0])});
+
+async function infoPC(){try{const d=await(await fetch('/api/info',{headers:H})).json();$('estepc').hidden=false;const e=$('ts-estado');
+ if(d.tailscale){e.innerHTML='<span class="ponto" style="background:#0f6b52"></span>Tailscale ativo — pronto para acessar pela internet.';$('ts-ip').textContent=d.enderecos[0];$('ts-end').hidden=false}
+ else{e.innerHTML='<span class="ponto" style="background:#c08a1e"></span>Hoje só funciona na rede local. Para usar pela internet, veja abaixo.';$('ts-end').hidden=true}}catch{$('estepc').hidden=true}}
+$('ts-copiar').onclick=()=>{navigator.clipboard.writeText($('ts-ip').textContent);$('ts-copiar').textContent='Copiado!';setTimeout(()=>$('ts-copiar').textContent='Copiar',2000)};
+infoPC();atualizar();setInterval(()=>{if(id!==null||alvo===null)atualizar()},2000);
+</script></body></html>

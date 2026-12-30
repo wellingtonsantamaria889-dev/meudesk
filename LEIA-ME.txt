@@ -1,0 +1,32 @@
+MeuDesk 2.1 - acesso remoto próprio
+
+NA MESMA REDE (casa)
+1. No PC que controla: extraia o zip numa pasta fixa e abra MeuDesk.exe.
+   Se o Firewall perguntar, permita em "Redes privadas". O painel abre em http://127.0.0.1:47801
+2. No outro computador: entre na mesma rede, copie a pasta "levar-para-o-notebook"
+   e abra o MeuDesk de dentro dela. Ele aparece no painel. Clique em Acessar.
+
+PELA INTERNET (de qualquer lugar, com Tailscale)
+1. Instale o Tailscale nos dois computadores (tailscale.com/download) e entre com a MESMA conta.
+2. Deixe o Tailscale ligado. No PC, feche e abra o MeuDesk de novo (ele pega o endereço de internet).
+   O painel vai mostrar "Tailscale ativo - pronto para acessar pela internet".
+3. Copie DE NOVO a pasta "levar-para-o-notebook" para o outro computador e abra o MeuDesk de lá.
+   Pronto: funciona de qualquer rede, sem abrir porta no roteador.
+O Tailscale já é uma rede criptografada; o MeuDesk ainda confere certificado e chave por cima.
+
+ENVIAR ARQUIVO
+Com a tela aberta, arraste o arquivo para cima dela ou use "Enviar arquivo".
+Vai para Downloads\MeuDesk no outro computador (funciona na rede e pela internet).
+
+SE O ENDEREÇO NÃO APARECER SOZINHO
+Crie um arquivo "enderecos-extras.txt" na pasta do MeuDesk (no PC), com um endereço por linha
+(por exemplo o IP do Tailscale, algo como 100.x.x.x). Depois recopie a pasta "levar-para-o-notebook".
+
+IMPORTANTE
+- As pastas "dados" e "levar-para-o-notebook" contêm a sua chave. Não envie a ninguém.
+- Para trocar a chave: feche o MeuDesk, apague a pasta "dados", abra de novo e recopie a pasta.
+- Telas de administrador (UAC) e a tela de bloqueio só podem ser resolvidas no próprio computador.
+- registro.txt (na pasta "dados") guarda conexões e erros; o que é digitado nunca é gravado.
+
+COMPILAR (Go 1.23+, sem bibliotecas externas), na pasta codigo-fonte:
+  go build -trimpath -ldflags "-s -w -H windowsgui" -o MeuDesk.exe .
